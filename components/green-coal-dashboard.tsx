@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Link from 'next/link'
 import {
   Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, Line,
   BarChart, Bar, Cell,
@@ -8,7 +9,7 @@ import {
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, ChevronDown, CircleHelp,
   Cloud, Download, Factory, Gauge, Leaf, Menu, MoreHorizontal, Package,
-  Route, Settings2, ShieldCheck, SlidersHorizontal, Sparkles, Truck, Zap,
+  Route, Settings2, ShieldCheck, SlidersHorizontal, Sparkles, Truck, X, Zap,
 } from 'lucide-react'
 
 type BlendResult = {
@@ -25,12 +26,12 @@ type BlendResult = {
 type OptimizationResponse = { recommendations: BlendResult[]; feasibleCount: number; method: string }
 
 const navItems = [
-  { label: 'Overview', icon: Gauge, href: '#overview' },
-  { label: 'Coal quality', icon: Activity, href: '#quality' },
-  { label: 'Blend optimizer', icon: SlidersHorizontal, href: '#optimizer' },
-  { label: 'Emissions', icon: Cloud, href: '#emissions' },
-  { label: 'Transport', icon: Truck, href: '#transport' },
-  { label: 'Fly ash', icon: Package, href: '#fly-ash' },
+  { label: 'Overview', icon: Gauge, href: '/' },
+  { label: 'Coal quality', icon: Activity, href: '/quality' },
+  { label: 'Blend optimizer', icon: SlidersHorizontal, href: '/optimizer' },
+  { label: 'Emissions', icon: Cloud, href: '/emissions' },
+  { label: 'Transport', icon: Truck, href: '/transport' },
+  { label: 'Fly ash', icon: Package, href: '/fly-ash' },
 ]
 
 const historical = [
@@ -107,10 +108,10 @@ export function GreenCoalDashboard() {
   return (
     <div className="app-frame">
       <aside className={`sidebar ${mobileNavOpen ? 'sidebar-open' : ''}`}>
-        <a className="brand" href="#overview" aria-label="GreenCoal AI home">
+        <Link className="brand" href="/" aria-label="GreenCoal AI home">
           <span className="brand-mark"><Leaf size={20} strokeWidth={2.4} /></span>
           <span className="brand-copy"><strong>GreenCoal</strong><small>PLANT INTELLIGENCE</small></span>
-        </a>
+        </Link>
         <div className="plant-switcher">
           <div className="plant-icon"><Factory size={16} /></div>
           <div className="plant-name"><span>Korba Thermal</span><small>Unit 03 · 660 MW</small></div>
@@ -119,30 +120,31 @@ export function GreenCoalDashboard() {
         <div className="nav-caption">OPERATIONS</div>
         <nav aria-label="Main navigation" className="main-nav">
           {navItems.map(({ label, icon: Icon, href }) => (
-            <a key={label} className={`nav-link ${activeNav === label ? 'nav-active' : ''}`} href={href} onClick={() => { setActiveNav(label); setMobileNavOpen(false) }}>
+            <Link key={label} className={`nav-link ${activeNav === label ? 'nav-active' : ''}`} href={href} aria-current={activeNav === label ? 'page' : undefined} onClick={() => { setActiveNav(label); setMobileNavOpen(false) }}>
               <Icon size={17} strokeWidth={1.8} /><span>{label}</span>
-              {label === 'Emissions' && <span className="nav-dot" aria-label="one alert" />}
-            </a>
+              {label === 'Emissions' && <span className="nav-dot" aria-label="simulated alert" />}
+            </Link>
           ))}
         </nav>
         <div className="nav-caption nav-caption-lower">MANAGEMENT</div>
         <nav aria-label="Management navigation" className="main-nav">
-          <a className="nav-link" href="#inventory" onClick={() => setActiveNav('Inventory')}><Package size={17} /><span>Coal inventory</span></a>
-          <a className="nav-link" href="#transport" onClick={() => setActiveNav('Transport')}><Route size={17} /><span>Deliveries</span><span className="nav-count">4</span></a>
-          <a className="nav-link" href="#reports" onClick={() => setActiveNav('Reports')}><Download size={17} /><span>Reports</span></a>
+          <Link className="nav-link" href="/inventory" onClick={() => setActiveNav('Coal inventory')}><Package size={17} /><span>Coal inventory</span></Link>
+          <Link className="nav-link" href="/deliveries" onClick={() => setActiveNav('Deliveries')}><Route size={17} /><span>Deliveries</span><span className="nav-count">4</span></Link>
+          <Link className="nav-link" href="/reports" onClick={() => setActiveNav('Reports')}><Download size={17} /><span>Reports</span></Link>
         </nav>
         <div className="sidebar-bottom">
           <div className="data-integrity"><ShieldCheck size={16} /><span><strong>Demo environment</strong><small>Synthetic operating data</small></span></div>
           <button className="profile-button" type="button" aria-label="Account and settings">
-            <span className="avatar">AK</span><span className="profile-copy"><strong>Arjun Kumar</strong><small>Plant operator</small></span><MoreHorizontal size={17} />
+            <span className="avatar">DE</span><span className="profile-copy"><strong>Demo operator</strong><small>Unauthenticated preview</small></span><MoreHorizontal size={17} />
           </button>
         </div>
       </aside>
+      {mobileNavOpen && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={() => setMobileNavOpen(false)} />}
 
       <main className="main-area" id="overview">
         <header className="topbar">
           <div className="topbar-left">
-            <button className="icon-button mobile-menu" aria-label="Open navigation" onClick={() => setMobileNavOpen((open) => !open)}><Menu size={19} /></button>
+            <button className="icon-button mobile-menu" aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen((open) => !open)}>{mobileNavOpen ? <X size={19} /> : <Menu size={19} />}</button>
             <div className="breadcrumb"><span>Korba Thermal</span><span className="crumb-sep">/</span><strong>{activeNav}</strong></div>
           </div>
           <div className="topbar-actions">
@@ -216,14 +218,14 @@ export function GreenCoalDashboard() {
               <div className="panel-heading"><div><div className="panel-kicker">SHIFT WATCH</div><h2>Operational alerts</h2></div><button className="count-pill">2 open</button></div>
               <div className="alert-item alert-high"><span className="alert-icon">!</span><div><strong>SO₂ threshold approaching</strong><p>Projected 1,840 mg/Nm³ · advisory at 2,000</p><small>EMISSIONS · 14:18</small></div><MoreHorizontal size={16} /></div>
               <div className="alert-item alert-normal"><span className="alert-icon"><Truck size={15} /></span><div><strong>Delivery ETA updated</strong><p>WB-12 · 2,100 t · expected 16:45</p><small>TRANSPORT · 13:52</small></div><MoreHorizontal size={16} /></div>
-              <div className="alert-link"><button onClick={() => setNotice('Alert data is simulated for the demonstration environment.')}>View all alerts <span>→</span></button><span>Simulation only</span></div>
+              <div className="alert-link"><Link href="/emissions">Open emissions page <span>→</span></Link><span>Simulation only</span></div>
             </article>
           </section>
 
           <section className="panel inventory-panel" id="inventory">
             <div className="panel-heading inventory-heading"><div><div className="panel-kicker">AVAILABLE &amp; INBOUND STOCK</div><h2>Coal inventory</h2></div><div className="inventory-actions"><button className="filter-button"><SlidersHorizontal size={14} /> Filters</button><button className="more-button" aria-label="More inventory actions"><MoreHorizontal size={18} /></button></div></div>
             <div className="table-wrap"><table><thead><tr><th>COAL GRADE</th><th>ORIGIN / MODE</th><th>AVAILABLE</th><th>GCV <small>KCAL/KG</small></th><th>ASH</th><th>MOISTURE</th><th>STATUS</th></tr></thead><tbody>{inventory.map((item) => <tr key={item.grade}><td><strong>{item.grade}</strong><small>Quality sample · synthetic record</small></td><td>{item.origin}</td><td className="numeric-cell">{item.tonnes} t</td><td className="numeric-cell">{item.gcv}</td><td className="numeric-cell">{item.ash}</td><td className="numeric-cell">{item.moisture}</td><td><span className={`status-pill ${item.status === 'In transit' ? 'status-transit' : ''}`}><i />{item.status}</span></td></tr>)}</tbody></table></div>
-            <div className="table-footer"><span>Showing 3 of 3 demo stock lots</span><button onClick={() => setNotice('Inventory is illustrative. Connect an authorized plant feed before operational use.')}>View inventory <span>→</span></button></div>
+            <div className="table-footer"><span>Showing 3 of 3 demo stock lots</span><Link href="/inventory">View inventory <span>→</span></Link></div>
           </section>
 
           <section className="sustainability-strip" id="fly-ash">
