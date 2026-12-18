@@ -21,8 +21,8 @@ export async function POST(request: Request) {
   }
 
   if (!input || typeof input !== 'object') return NextResponse.json({ error: 'Provide optimization constraints.' }, { status: 400 })
-  const { requiredGcv, maxAsh, maxSulfur } = input as Record<string, unknown>
-  if (!bounded(requiredGcv, 4000, 6500) || !bounded(maxAsh, 10, 40) || !bounded(maxSulfur, 0.2, 1.2)) {
+  const { requiredGcv, maxAsh, maxSulfur, demandTonnes = 1000 } = input as Record<string, unknown>
+  if (!bounded(requiredGcv, 4000, 6500) || !bounded(maxAsh, 10, 40) || !bounded(maxSulfur, 0.2, 1.2) || !bounded(demandTonnes, 500, 4000)) {
     return NextResponse.json({ error: 'Constraints are outside the supported ranges.' }, { status: 422 })
   }
 
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     for (let washery = 0; washery <= steps - east; washery += 1) {
       const importPct = steps - east - washery
       const quantities = [east, washery, importPct]
-      if (quantities.some((pct, i) => pct / steps * 1000 > grades[i].stock)) continue
+      if (quantities.some((pct, i) => pct / steps * demandTonnes > grades[i].stock)) continue
       const ratio = quantities.map((pct) => pct / steps)
       const mix = (key: 'gcv' | 'ash' | 'sulfur' | 'cost' | 'co2') => ratio.reduce((total, portion, index) => total + portion * grades[index][key], 0)
       const gcv = mix('gcv')
@@ -68,6 +68,7 @@ export async function POST(request: Request) {
   return NextResponse.json({
     recommendations: [...unique.values()],
     feasibleCount: feasible.length,
+    demandTonnes,
     method: 'Exhaustive 1% blend-grid screening · inventory constrained · weighted-score ranking',
     dataset: 'SYNTHETIC_DEMO',
     caveat: 'Coal grades and cost/emission factors are illustrative. This is not a trained model, NSGA-II run, or plant-calibrated decision.',

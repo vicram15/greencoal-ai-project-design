@@ -1,0 +1,509 @@
+{
+  "report_version": 1,
+  "trained_at_utc": "2026-12-18T13:38:46.486241+00:00",
+  "dataset": {
+    "source": "SYNTHETIC_DEMONSTRATION_DATA",
+    "rows": 1800,
+    "sha256": "050dab083490da04a4c88bf59e5fda8ccbbc1d1fe7e90785f73e0d7ad521d02f",
+    "synthetic_notice": "Synthetic teaching data are not measured assays and cannot establish plant or publication performance."
+  },
+  "split": {
+    "method": "80/20 shuffled holdout; deterministic random seed",
+    "seed": 20261218,
+    "train_rows": 1440,
+    "test_rows": 360,
+    "cv": "3-fold shuffled KFold on training rows only",
+    "feature_columns": [
+      "fixed_carbon_pct",
+      "volatile_matter_pct",
+      "carbon_pct",
+      "hydrogen_pct",
+      "oxygen_pct",
+      "nitrogen_pct",
+      "bulk_density_g_cm3",
+      "vitrinite_reflectance_pct",
+      "mineral_matter_index"
+    ],
+    "target_columns": [
+      "gcv_kcal_kg",
+      "ash_pct",
+      "sulfur_pct",
+      "moisture_pct"
+    ],
+    "leakage_controls": [
+      "Holdout split occurs before model fitting.",
+      "Imputation and scaling are fitted inside each CV fold via sklearn Pipeline.",
+      "Targets are excluded from the feature allowlist.",
+      "Champion selection uses training-fold CV RMSE, not holdout metrics."
+    ]
+  },
+  "environment": {
+    "python": "3.13.17",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.4.1"
+  },
+  "best_model_by_target": {
+    "gcv_kcal_kg": "linear_regression",
+    "ash_pct": "linear_regression",
+    "sulfur_pct": "linear_regression",
+    "moisture_pct": "linear_regression"
+  },
+  "target_training_ranges": {
+    "gcv_kcal_kg": {
+      "min": 4692.865257334759,
+      "max": 6493.047070280749
+    },
+    "ash_pct": {
+      "min": 4.919656969479979,
+      "max": 30.68470930323596
+    },
+    "sulfur_pct": {
+      "min": 0.08892591026458221,
+      "max": 1.7972191536207411
+    },
+    "moisture_pct": {
+      "min": 1.5240778691033665,
+      "max": 11.629615648254205
+    }
+  },
+  "metrics": [
+    {
+      "target": "gcv_kcal_kg",
+      "algorithm": "linear_regression",
+      "r2": 0.7790204614533358,
+      "rmse": 156.94485772831416,
+      "mae": 120.65988626625642,
+      "mape_percent": 2.1775735541912122,
+      "cv_rmse": 150.5120270577239,
+      "best_params": {},
+      "fit_seconds": 0.048,
+      "holdout_rows": 360
+    },
+    {
+      "target": "gcv_kcal_kg",
+      "algorithm": "random_forest",
+      "r2": 0.7633644883373888,
+      "rmse": 162.40934662466626,
+      "mae": 126.55080880560516,
+      "mape_percent": 2.280363859298816,
+      "cv_rmse": 157.93810954338335,
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 120
+      },
+      "fit_seconds": 5.799,
+      "holdout_rows": 360
+    },
+    {
+      "target": "gcv_kcal_kg",
+      "algorithm": "xgboost",
+      "r2": 0.7631709575653076,
+      "rmse": 162.47576141343362,
+      "mae": 124.66236877441406,
+      "mape_percent": 2.246236801147461,
+      "cv_rmse": 158.0954386393229,
+      "best_params": {
+        "model__learning_rate": 0.04,
+        "model__max_depth": 3,
+        "model__n_estimators": 140,
+        "model__subsample": 0.9
+      },
+      "fit_seconds": 0.57,
+      "holdout_rows": 360
+    },
+    {
+      "target": "gcv_kcal_kg",
+      "algorithm": "mlp",
+      "r2": 0.7768945064580767,
+      "rmse": 157.6980022210251,
+      "mae": 121.46204368367775,
+      "mape_percent": 2.1924695578641895,
+      "cv_rmse": 153.7354343083973,
+      "best_params": {
+        "model__regressor__alpha": 0.01,
+        "model__regressor__hidden_layer_sizes": [
+          96
+        ]
+      },
+      "fit_seconds": 2.555,
+      "holdout_rows": 360
+    },
+    {
+      "target": "ash_pct",
+      "algorithm": "linear_regression",
+      "r2": 0.8850269774687843,
+      "rmse": 1.6965748937822918,
+      "mae": 1.2824842946634878,
+      "mape_percent": 9.114441436002318,
+      "cv_rmse": 1.5570731013908439,
+      "best_params": {},
+      "fit_seconds": 0.025,
+      "holdout_rows": 360
+    },
+    {
+      "target": "ash_pct",
+      "algorithm": "random_forest",
+      "r2": 0.8713959451788037,
+      "rmse": 1.7943303067113818,
+      "mae": 1.3741097597838647,
+      "mape_percent": 9.690233673538254,
+      "cv_rmse": 1.6460665887887893,
+      "best_params": {
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 120
+      },
+      "fit_seconds": 5.771,
+      "holdout_rows": 360
+    },
+    {
+      "target": "ash_pct",
+      "algorithm": "xgboost",
+      "r2": 0.8788543343544006,
+      "rmse": 1.74152200758218,
+      "mae": 1.3205616474151611,
+      "mape_percent": 9.352875500917435,
+      "cv_rmse": 1.604651927947998,
+      "best_params": {
+        "model__learning_rate": 0.04,
+        "model__max_depth": 3,
+        "model__n_estimators": 140,
+        "model__subsample": 0.9
+      },
+      "fit_seconds": 0.613,
+      "holdout_rows": 360
+    },
+    {
+      "target": "ash_pct",
+      "algorithm": "mlp",
+      "r2": 0.8855015682195015,
+      "rmse": 1.6930696741782585,
+      "mae": 1.2630963940413753,
+      "mape_percent": 8.90371917388027,
+      "cv_rmse": 1.600015090922508,
+      "best_params": {
+        "model__regressor__alpha": 0.01,
+        "model__regressor__hidden_layer_sizes": [
+          96
+        ]
+      },
+      "fit_seconds": 2.407,
+      "holdout_rows": 360
+    },
+    {
+      "target": "sulfur_pct",
+      "algorithm": "linear_regression",
+      "r2": 0.8107578220916825,
+      "rmse": 0.11852743707540775,
+      "mae": 0.0918891942697507,
+      "mape_percent": 13.819453412561408,
+      "cv_rmse": 0.11661107154271073,
+      "best_params": {},
+      "fit_seconds": 0.027,
+      "holdout_rows": 360
+    },
+    {
+      "target": "sulfur_pct",
+      "algorithm": "random_forest",
+      "r2": 0.7867631591937594,
+      "rmse": 0.12581749806296538,
+      "mae": 0.09654238959210851,
+      "mape_percent": 14.718218164327082,
+      "cv_rmse": 0.12308149761162789,
+      "best_params": {
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 1,
+        "model__n_estimators": 120
+      },
+      "fit_seconds": 5.989,
+      "holdout_rows": 360
+    },
+    {
+      "target": "sulfur_pct",
+      "algorithm": "xgboost",
+      "r2": 0.7957075238227844,
+      "rmse": 0.12315048291120002,
+      "mae": 0.0950307846069336,
+      "mape_percent": 14.611528813838959,
+      "cv_rmse": 0.12154623866081238,
+      "best_params": {
+        "model__learning_rate": 0.04,
+        "model__max_depth": 3,
+        "model__n_estimators": 140,
+        "model__subsample": 0.9
+      },
+      "fit_seconds": 0.596,
+      "holdout_rows": 360
+    },
+    {
+      "target": "sulfur_pct",
+      "algorithm": "mlp",
+      "r2": 0.8106105479458474,
+      "rmse": 0.11857354897382638,
+      "mae": 0.09274003267868838,
+      "mape_percent": 14.24861741952427,
+      "cv_rmse": 0.11884232397954014,
+      "best_params": {
+        "model__regressor__alpha": 0.01,
+        "model__regressor__hidden_layer_sizes": [
+          96
+        ]
+      },
+      "fit_seconds": 2.189,
+      "holdout_rows": 360
+    },
+    {
+      "target": "moisture_pct",
+      "algorithm": "linear_regression",
+      "r2": 0.8323596919839826,
+      "rmse": 0.7978078830106841,
+      "mae": 0.6449304780378777,
+      "mape_percent": 11.09894857883535,
+      "cv_rmse": 0.8003770918897649,
+      "best_params": {},
+      "fit_seconds": 0.028,
+      "holdout_rows": 360
+    },
+    {
+      "target": "moisture_pct",
+      "algorithm": "random_forest",
+      "r2": 0.8229599102931272,
+      "rmse": 0.819869836244534,
+      "mae": 0.6616089012273669,
+      "mape_percent": 11.401539864881881,
+      "cv_rmse": 0.8329645551199812,
+      "best_params": {
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 120
+      },
+      "fit_seconds": 5.872,
+      "holdout_rows": 360
+    },
+    {
+      "target": "moisture_pct",
+      "algorithm": "xgboost",
+      "r2": 0.8249050378799438,
+      "rmse": 0.8153534082609218,
+      "mae": 0.6608754396438599,
+      "mape_percent": 11.436788737773895,
+      "cv_rmse": 0.8222404519716898,
+      "best_params": {
+        "model__learning_rate": 0.04,
+        "model__max_depth": 3,
+        "model__n_estimators": 140,
+        "model__subsample": 0.9
+      },
+      "fit_seconds": 0.557,
+      "holdout_rows": 360
+    },
+    {
+      "target": "moisture_pct",
+      "algorithm": "mlp",
+      "r2": 0.8355332122937045,
+      "rmse": 0.790220338318864,
+      "mae": 0.6380434502908167,
+      "mape_percent": 11.006220425857197,
+      "cv_rmse": 0.8161857539640982,
+      "best_params": {
+        "model__regressor__alpha": 0.01,
+        "model__regressor__hidden_layer_sizes": [
+          96
+        ]
+      },
+      "fit_seconds": 2.227,
+      "holdout_rows": 360
+    }
+  ],
+  "best_model_permutation_importance": {
+    "gcv_kcal_kg": [
+      {
+        "feature": "fixed_carbon_pct",
+        "importance_mean": 210.94344746144918,
+        "importance_std": 5.321865629305067
+      },
+      {
+        "feature": "carbon_pct",
+        "importance_mean": 43.27225794580047,
+        "importance_std": 4.729697248442053
+      },
+      {
+        "feature": "mineral_matter_index",
+        "importance_mean": 35.41617887628337,
+        "importance_std": 3.3469866263654313
+      },
+      {
+        "feature": "volatile_matter_pct",
+        "importance_mean": 17.777143784697692,
+        "importance_std": 4.717353830962837
+      },
+      {
+        "feature": "oxygen_pct",
+        "importance_mean": 9.06270924681548,
+        "importance_std": 2.037227194820095
+      },
+      {
+        "feature": "hydrogen_pct",
+        "importance_mean": 5.17900094582528,
+        "importance_std": 1.9793705728462672
+      },
+      {
+        "feature": "vitrinite_reflectance_pct",
+        "importance_mean": 0.7918919259043662,
+        "importance_std": 0.24084060475491637
+      },
+      {
+        "feature": "bulk_density_g_cm3",
+        "importance_mean": 0.6968440398186857,
+        "importance_std": 0.2345065009631526
+      },
+      {
+        "feature": "nitrogen_pct",
+        "importance_mean": 0.6095241347389617,
+        "importance_std": 0.22086271282925835
+      }
+    ],
+    "ash_pct": [
+      {
+        "feature": "mineral_matter_index",
+        "importance_mean": 4.726875947990009,
+        "importance_std": 0.10847029673345895
+      },
+      {
+        "feature": "carbon_pct",
+        "importance_mean": 0.23304446115522026,
+        "importance_std": 0.02093383529998644
+      },
+      {
+        "feature": "bulk_density_g_cm3",
+        "importance_mean": 0.16603946765504807,
+        "importance_std": 0.017463391745958096
+      },
+      {
+        "feature": "oxygen_pct",
+        "importance_mean": 0.056320726655193665,
+        "importance_std": 0.010569310905451147
+      },
+      {
+        "feature": "volatile_matter_pct",
+        "importance_mean": 0.020720524970912757,
+        "importance_std": 0.004501096209890593
+      },
+      {
+        "feature": "fixed_carbon_pct",
+        "importance_mean": 0.01901931773798654,
+        "importance_std": 0.003865468155887502
+      },
+      {
+        "feature": "hydrogen_pct",
+        "importance_mean": 0.016750146371661334,
+        "importance_std": 0.004577391107412546
+      },
+      {
+        "feature": "nitrogen_pct",
+        "importance_mean": -0.0001506684909609035,
+        "importance_std": 0.0001084921779496382
+      },
+      {
+        "feature": "vitrinite_reflectance_pct",
+        "importance_mean": -0.0030678518200005778,
+        "importance_std": 0.0008948705519761602
+      }
+    ],
+    "sulfur_pct": [
+      {
+        "feature": "mineral_matter_index",
+        "importance_mean": 0.17874557966264953,
+        "importance_std": 0.006097661010940565
+      },
+      {
+        "feature": "fixed_carbon_pct",
+        "importance_mean": 0.009451007102095565,
+        "importance_std": 0.0007284717356494457
+      },
+      {
+        "feature": "oxygen_pct",
+        "importance_mean": 0.0054179748046305695,
+        "importance_std": 0.0011594540131286914
+      },
+      {
+        "feature": "carbon_pct",
+        "importance_mean": 0.004825303355755019,
+        "importance_std": 0.0005585218522215836
+      },
+      {
+        "feature": "bulk_density_g_cm3",
+        "importance_mean": 0.003499591347814801,
+        "importance_std": 0.0006997724938888832
+      },
+      {
+        "feature": "vitrinite_reflectance_pct",
+        "importance_mean": 0.0030255442098485116,
+        "importance_std": 0.0005566106384371791
+      },
+      {
+        "feature": "volatile_matter_pct",
+        "importance_mean": 0.00250887866108241,
+        "importance_std": 0.0003862093885030974
+      },
+      {
+        "feature": "hydrogen_pct",
+        "importance_mean": 0.0022539327372492583,
+        "importance_std": 0.0004808393032903172
+      },
+      {
+        "feature": "nitrogen_pct",
+        "importance_mean": 0.000207713402107252,
+        "importance_std": 0.00015901239927864057
+      }
+    ],
+    "moisture_pct": [
+      {
+        "feature": "fixed_carbon_pct",
+        "importance_mean": 0.23848485225932337,
+        "importance_std": 0.01818320314676731
+      },
+      {
+        "feature": "carbon_pct",
+        "importance_mean": 0.2180491529580755,
+        "importance_std": 0.013666914693059792
+      },
+      {
+        "feature": "hydrogen_pct",
+        "importance_mean": 0.08196260062101207,
+        "importance_std": 0.011351362168773397
+      },
+      {
+        "feature": "bulk_density_g_cm3",
+        "importance_mean": 0.06459911774663832,
+        "importance_std": 0.011124775537131702
+      },
+      {
+        "feature": "vitrinite_reflectance_pct",
+        "importance_mean": 0.06325612256168975,
+        "importance_std": 0.010975497551882306
+      },
+      {
+        "feature": "oxygen_pct",
+        "importance_mean": 0.055077485998669656,
+        "importance_std": 0.007868464171285481
+      },
+      {
+        "feature": "nitrogen_pct",
+        "importance_mean": 0.011620133790839732,
+        "importance_std": 0.0029645176517053055
+      },
+      {
+        "feature": "volatile_matter_pct",
+        "importance_mean": 0.011112856841674845,
+        "importance_std": 0.005412865699615957
+      },
+      {
+        "feature": "mineral_matter_index",
+        "importance_mean": 0.010179273003127431,
+        "importance_std": 0.005063492124931601
+      }
+    ]
+  }
+}
